@@ -4,9 +4,24 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PerabotController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [PerabotController::class, 'beranda'])->name('beranda');
 Route::get('/koleksi', [PerabotController::class, 'katalog'])->name('koleksi.index');
+
+Route::get('/media/{path}', function (string $path) {
+    $normalizedPath = ltrim($path, '/');
+
+    if (
+        $normalizedPath === '' ||
+        str_contains($normalizedPath, '..') ||
+        !Storage::disk('public')->exists($normalizedPath)
+    ) {
+        abort(404);
+    }
+
+    return Storage::disk('public')->response($normalizedPath);
+})->where('path', '.*')->name('media.show');
 
 Route::get('/tentang', function () {
     return view('tentang');

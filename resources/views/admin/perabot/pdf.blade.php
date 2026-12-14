@@ -80,12 +80,18 @@
         </thead>
         <tbody>
             @forelse ($perabots as $i => $item)
+                @php
+                    $relativeGambar = $item->gambar
+                        ? ltrim(\Illuminate\Support\Str::after($item->gambar, 'storage/'), '/')
+                        : null;
+                    $fullGambarPath = $relativeGambar ? storage_path('app/public/' . $relativeGambar) : null;
+                @endphp
                 <tr>
                     <td class="text-center">{{ $i + 1 }}</td>
                     <td>{{ $item->id_perabot }}</td>
                     <td class="text-center">
-                        @if ($item->gambar && file_exists(storage_path('app/public/' . $item->gambar)))
-                            <img src="{{ storage_path('app/public/' . $item->gambar) }}" class="thumb" alt="{{ $item->nama_perabot }}">
+                        @if ($fullGambarPath && file_exists($fullGambarPath))
+                            <img src="{{ $fullGambarPath }}" class="thumb" alt="{{ $item->nama_perabot }}">
                         @else
                             -
                         @endif

@@ -79,9 +79,16 @@
         <p>UAS Rekayasa Web — Program Studi Sistem Informasi • Universitas Pamulang (NIM: 251011700252)</p>
     </div>
 
+    @php
+        $relativeGambar = $perabot->gambar
+            ? ltrim(\Illuminate\Support\Str::after($perabot->gambar, 'storage/'), '/')
+            : null;
+        $fullGambarPath = $relativeGambar ? storage_path('app/public/' . $relativeGambar) : null;
+    @endphp
+
     <div class="img-box">
-        @if ($perabot->gambar && file_exists(storage_path('app/public/' . $perabot->gambar)))
-            <img src="{{ storage_path('app/public/' . $perabot->gambar) }}" alt="{{ $perabot->nama_perabot }}">
+        @if ($fullGambarPath && file_exists($fullGambarPath))
+            <img src="{{ $fullGambarPath }}" alt="{{ $perabot->nama_perabot }}">
         @else
             <span class="img-placeholder">Tidak ada gambar perabot</span>
         @endif

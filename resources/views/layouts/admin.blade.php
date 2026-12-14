@@ -23,7 +23,7 @@
 
         <div class="offcanvas offcanvas-start bg-dark text-light" tabindex="-1" id="adminSidebar" style="width: 260px;">
             <div class="offcanvas-header border-bottom border-secondary">
-                <h6 class="offcanvas-title fw-bold">Menu {{ config('app.name', 'Perabot') }}</h6>
+                <h6 class="offcanvas-title fw-bold">Menu {{ config('app.name', 'Perabot dan Problematika') }}</h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
             </div>
             <div class="offcanvas-body p-3">

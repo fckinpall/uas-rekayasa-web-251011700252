@@ -41,7 +41,10 @@
                             <td><span class="badge bg-dark-subtle text-dark fw-semibold">{{ $item->id_perabot }}</span></td>
                             <td>
                                 @if ($item->gambar)
-                                    <img src="{{ asset('storage/' . $item->gambar) }}"
+                                    @php
+                                        $mediaPath = ltrim(\Illuminate\Support\Str::after($item->gambar, 'storage/'), '/');
+                                    @endphp
+                                    <img src="{{ route('media.show', ['path' => $mediaPath]) }}"
                                          alt="{{ $item->nama_perabot }}"
                                          class="rounded-3 border"
                                          style="width: 64px; height: 48px; object-fit: cover;">

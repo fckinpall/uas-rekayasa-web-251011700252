@@ -112,11 +112,14 @@
                 <div class="row g-4">
                     @foreach ($perabots as $i => $item)
                         @php
-                            $imgUrl = $item->gambar ? asset('storage/' . $item->gambar) : '';
+                            $cleanPath = $item->gambar
+                                ? ltrim(\Illuminate\Support\Str::after($item->gambar, 'storage/'), '/')
+                                : '';
+                            $imgUrl = $cleanPath !== '' ? route('media.show', ['path' => $cleanPath]) : '';
                         @endphp
                         <div class="col-sm-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ min($i * 80, 240) }}">
                             <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden koleksi-card">
-                                @if ($item->gambar)
+                                @if ($imgUrl !== '')
                                     <img src="{{ $imgUrl }}"
                                          alt="{{ $item->nama_perabot }}"
                                          class="card-img-top"

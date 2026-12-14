@@ -90,9 +90,14 @@
                         @if ($featuredPerabots->isNotEmpty())
                             <div class="d-flex flex-column gap-3">
                                 @foreach ($featuredPerabots as $featured)
+                                    @php
+                                        $featuredPath = $featured->gambar
+                                            ? ltrim(\Illuminate\Support\Str::after($featured->gambar, 'storage/'), '/')
+                                            : '';
+                                    @endphp
                                     <div class="d-flex align-items-center gap-3 p-2 rounded-3 bg-light border">
-                                        @if ($featured->gambar)
-                                            <img src="{{ asset('storage/' . $featured->gambar) }}"
+                                        @if ($featuredPath !== '')
+                                            <img src="{{ route('media.show', ['path' => $featuredPath]) }}"
                                                  alt="{{ $featured->nama_perabot }}"
                                                  class="rounded-3 border flex-shrink-0"
                                                  style="width: 64px; height: 64px; object-fit: cover;">
@@ -185,10 +190,15 @@
 
                 <div class="row g-4">
                     @foreach ($featuredPerabots as $idx => $item)
+                        @php
+                            $itemPath = $item->gambar
+                                ? ltrim(\Illuminate\Support\Str::after($item->gambar, 'storage/'), '/')
+                                : '';
+                        @endphp
                         <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ $idx * 100 }}">
                             <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden showcase-card">
-                                @if ($item->gambar)
-                                    <img src="{{ asset('storage/' . $item->gambar) }}"
+                                @if ($itemPath !== '')
+                                    <img src="{{ route('media.show', ['path' => $itemPath]) }}"
                                          alt="{{ $item->nama_perabot }}"
                                          class="card-img-top"
                                          style="height: 200px; object-fit: cover;">

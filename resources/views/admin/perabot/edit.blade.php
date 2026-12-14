@@ -98,9 +98,12 @@
 
                     <div class="mt-2 d-flex align-items-center gap-3">
                         @if ($perabot->gambar)
+                            @php
+                                $currentMediaPath = ltrim(\Illuminate\Support\Str::after($perabot->gambar, 'storage/'), '/');
+                            @endphp
                             <div>
                                 <div class="text-muted" style="font-size: 0.75rem;">Gambar Saat Ini:</div>
-                                <img src="{{ asset('storage/' . $perabot->gambar) }}"
+                                <img src="{{ route('media.show', ['path' => $currentMediaPath]) }}"
                                      alt="{{ $perabot->nama_perabot }}"
                                      class="rounded-3 border"
                                      style="height: 75px; object-fit: cover;">
