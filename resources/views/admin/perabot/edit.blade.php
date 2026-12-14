@@ -99,15 +99,20 @@
                     <div class="mt-2 d-flex align-items-center gap-3">
                         @if ($perabot->gambar)
                             @php
-                                $currentMediaPath = ltrim(\Illuminate\Support\Str::after($perabot->gambar, 'storage/'), '/');
+                                $trimmed = ltrim((string) $perabot->gambar, '/');
+                                $currentMediaPath = \Illuminate\Support\Str::startsWith($trimmed, 'storage/')
+                                    ? \Illuminate\Support\Str::after($trimmed, 'storage/')
+                                    : $trimmed;
                             @endphp
-                            <div>
-                                <div class="text-muted" style="font-size: 0.75rem;">Gambar Saat Ini:</div>
-                                <img src="{{ route('media.show', ['path' => $currentMediaPath]) }}"
-                                     alt="{{ $perabot->nama_perabot }}"
-                                     class="rounded-3 border"
-                                     style="height: 75px; object-fit: cover;">
-                            </div>
+                            @if ($currentMediaPath !== '')
+                                <div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">Gambar Saat Ini:</div>
+                                    <img src="{{ route('media.show', ['path' => $currentMediaPath]) }}"
+                                         alt="{{ $perabot->nama_perabot }}"
+                                         class="rounded-3 border"
+                                         style="height: 75px; object-fit: cover;">
+                                </div>
+                            @endif
                         @endif
                         <div id="previewWrap" style="display: none;">
                             <div class="text-muted" style="font-size: 0.75rem;">Gambar Baru:</div>
