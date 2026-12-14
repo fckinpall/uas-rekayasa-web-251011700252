@@ -12,15 +12,31 @@ Route::get('/koleksi', [PerabotController::class, 'katalog'])->name('koleksi.ind
 Route::get('/media/{path}', function (string $path) {
     $normalizedPath = ltrim($path, '/');
 
-    if (
-        $normalizedPath === '' ||
-        str_contains($normalizedPath, '..') ||
-        !Storage::disk('public')->exists($normalizedPath)
-    ) {
+    if ($normalizedPath === '' || str_contains($normalizedPath, '..')) {
         abort(404);
     }
 
-    return Storage::disk('public')->response($normalizedPath);
+    if (Storage::disk('public')->exists($normalizedPath)) {
+        return Storage::disk('public')->response($normalizedPath);
+    }
+
+    $imagesBase = realpath(public_path('images'));
+    $candidatePath = realpath(public_path('images/' . $normalizedPath));
+
+    if (
+        $imagesBase !== false &&
+        $candidatePath !== false &&
+        str_starts_with($candidatePath, $imagesBase . DIRECTORY_SEPARATOR) &&
+        is_file($candidatePath)
+    ) {
+        $mimeType = mime_content_type($candidatePath) ?: 'application/octet-stream';
+
+        return response()->file($candidatePath, [
+            'Content-Type' => $mimeType,
+        ]);
+    }
+
+    abort(404);
 })->where('path', '.*')->name('media.show');
 
 Route::get('/tentang', function () {
